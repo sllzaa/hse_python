@@ -29,3 +29,19 @@ def get_engine() -> Engine:
         )
 
     return create_engine(dsn)
+
+
+def get_clickhouse_client():
+    """Подключение к учебной базе ClickHouse."""
+    import clickhouse_connect
+
+    load_dotenv(find_dotenv(usecwd=True))
+
+    return clickhouse_connect.get_client(
+        host=os.environ["CH_HOST"],
+        port=int(os.environ["CH_PORT"]),
+        database=os.environ["CH_DATABASE"],
+        username=os.environ["CH_USER"],
+        password=os.environ["CH_PASSWORD"],
+        secure=True
+    )
