@@ -46,3 +46,10 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+
+# ДЗ-4: локальные базы и журналы
+*.sqlite
+*.log
+logs/
+.pytest_cache/
